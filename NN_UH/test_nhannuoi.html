@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm kiếm thú cưng - Pawsitive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CÀI ĐẶT CƠ BẢN --- */
+        :root {
+            --primary: #FF6F61; /* Cam san hô */
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-gray: #F5F5F5;
+            --white: #FFF;
+            --btn-gray: #888; /* Màu nút xám như trong thiết kế */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+        body { background-color: #FAFAFA; color: var(--text-dark); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- HEADER --- */
+        header { background: var(--white); padding: 15px 0; border-bottom: 1px solid #eee; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 5px; }
+        .nav-menu a { margin: 0 15px; font-weight: 600; font-size: 15px; transition: 0.3s; }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary); }
+        .header-icons i { margin-left: 15px; font-size: 18px; cursor: pointer; }
+
+        /* --- BREADCRUMB --- */
+        .breadcrumb { padding: 20px 0; font-size: 14px; color: var(--text-light); }
+        .breadcrumb span { font-weight: bold; color: var(--primary); }
+
+        /* --- INFO SECTION (QUY TRÌNH & ĐIỀU KIỆN) --- */
+        .info-section { display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 30px; margin-bottom: 50px; }
+        
+        .box { background: var(--white); padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); }
+        .box h3 { margin-bottom: 20px; font-size: 20px; font-weight: 700; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; display: inline-block; }
+        
+        /* Quy trình (Trái) */
+        .process-steps { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 20px; text-align: center; }
+        .step { position: relative; width: 22%; }
+        .icon-circle { 
+            width: 60px; height: 60px; background: #EEE; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 24px; color: #333;
+        }
+        .step h4 { font-size: 15px; margin-bottom: 5px; }
+        .step p { font-size: 12px; color: var(--text-light); line-height: 1.4; }
+        
+        /* Mũi tên giữa các bước */
+        .step:not(:last-child)::after {
+            content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+            position: absolute; top: 20px; right: -25px; color: #CCC; font-size: 14px;
+        }
+
+        /* Điều kiện (Phải) */
+        .condition-list li { list-style: none; margin-bottom: 15px; font-size: 14px; display: flex; align-items: start; }
+        .condition-list i { color: #4ECDC4; margin-right: 12px; margin-top: 3px; }
+
+        /* --- SEARCH & FILTER SECTION --- */
+        .filter-section { text-align: center; margin-bottom: 40px; }
+        .section-title { font-size: 28px; font-weight: 800; margin-bottom: 30px; text-transform: uppercase; }
+
+        /* Nút Tab (Chó/Mèo/Khác) */
+        .category-tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; }
+        .tab-btn {
+            padding: 10px 40px; border-radius: 30px; border: none; font-weight: 700; cursor: pointer; background: #E0E0E0; transition: 0.3s;
+        }
+        .tab-btn.active { background: var(--primary); color: var(--white); }
+        .tab-btn:hover { opacity: 0.8; }
+
+        /* Thanh tìm kiếm & Dropdown */
+        .search-row { 
+            display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto;
+        }
+        .search-input-group { position: relative; width: 300px; }
+        .search-input-group input { 
+            width: 100%; padding: 12px 40px 12px 20px; border: 1px solid #CCC; border-radius: 30px; outline: none;
+        }
+        .search-input-group i { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: #999; }
+        
+        select { 
+            padding: 12px 20px; border: 1px solid #CCC; border-radius: 30px; background: var(--white); cursor: pointer; min-width: 130px; outline: none;
+        }
+        .btn-search {
+            padding: 12px 40px; background: #555; color: var(--white); border: none; border-radius: 30px; font-weight: bold; cursor: pointer;
+        }
+        .btn-search:hover { background: #333; }
+
+        /* --- PET GRID (Lưới sản phẩm) --- */
+        .pet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding-bottom: 50px; }
+        
+        .pet-card {
+            background: #E8E8E8; /* Màu nền xám nhạt cho toàn thẻ */
+            border-radius: 20px; overflow: hidden; position: relative;
+            transition: transform 0.3s;
+        }
+        .pet-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        .card-image {
+            width: 100%; height: 280px; position: relative; background: #CCC;
+        }
+        .card-image img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .status-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(255,255,255,0.8); padding: 5px 15px; border-radius: 20px;
+            font-size: 12px; font-weight: bold; color: #333;
+        }
+
+        .card-details { padding: 15px 20px 20px; text-align: center; }
+        .pet-name { font-size: 20px; font-weight: 800; margin-bottom: 10px; color: #000; text-transform: uppercase;}
+        
+        .pet-meta { 
+            display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; font-size: 13px; color: #555; 
+        }
+        .pet-meta i { margin-right: 5px; }
+
+        .btn-detail {
+            width: 100%; padding: 12px;
+            background: var(--btn-gray); color: var(--white);
+            border: none; border-radius: 30px; font-size: 14px; font-weight: 600; cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-detail:hover { background: #666; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .info-section { grid-template-columns: 1fr; }
+            .pet-grid { grid-template-columns: 1fr; }
+            .search-row { flex-direction: column; align-items: center; }
+            .search-input-group, select, .btn-search { width: 100%; }
+            .process-steps { flex-wrap: wrap; }
+            .step { width: 45%; margin-bottom: 20px; }
+            .step:not(:last-child)::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo"><i class="fas fa-paw"></i> Pawsitive</div>
+            <nav class="nav-menu">
+                <a href="#">TRANG CHỦ</a>
+                <a href="#" class="active" style="background: #DDD; padding: 5px 15px; border-radius: 20px; color: #333;">NHẬN NUÔI</a>
+                <a href="#">ỦNG HỘ</a>
+                <a href="#">TÌNH NGUYỆN VIÊN</a>
+                <a href="#">TIN TỨC</a>
+                <a href="#">VỀ CHÚNG TÔI</a>
+                <a href="#">LIÊN HỆ</a>
+            </nav>
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-globe"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumb">Trang chủ <i class="fas fa-chevron-right" style="font-size: 10px; margin: 0 5px;"></i> <span>Nhận nuôi</span></div>
+
+        <section class="info-section">
+            <div class="box">
+                <h3>Quy trình nhận nuôi</h3>
+                <p style="font-size: 14px; margin-bottom: 20px; color: #666;">Chỉ với 4 bước đơn giản để đón bé về nhà:</p>
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="icon-circle"><i class="fas fa-search"></i></div>
+                        <h4>1. Tìm hiểu</h4>
+                        <p>Hãy chọn bé phù hợp với bạn nhé!</p>
+                    </div>
+                    <div class="step">
+                        <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+                        <h4>2. Liên hệ</h4>
+                        <p>Chúng tôi sẽ liên hệ phỏng vấn bạn</p>
+                    </div>
+                    <div class="step">
+                        <div class="icon-circle"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h4>3. Gặp gỡ</h4>
+                        <p>Tới gặp bé tại trạm nhé!</p>
+                    </div>
+                    <div class="step">
+                        <div class="icon-circle"><i class="fas fa-home"></i></div>
+                        <h4>4. Đón về</h4>
+                        <p>Ký cam kết và đón bé về</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <h3>Điều kiện</h3>
+                <ul class="condition-list">
+                    <li><i class="fas fa-check-circle"></i> Tài chính ổn định, tự chủ</li>
+                    <li><i class="fas fa-check-circle"></i> Có không gian sống phù hợp</li>
+                    <li><i class="fas fa-check-circle"></i> Sẵn sàng chi trả chi phí y tế</li>
+                    <li><i class="fas fa-check-circle"></i> Cam kết không bỏ rơi thú cưng</li>
+                    <li><i class="fas fa-check-circle"></i> Ưu tiên người có kinh nghiệm</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <h2 class="section-title">TÌM KIẾM THÚ CƯNG CỦA BẠN</h2>
+            
+            <div class="category-tabs">
+                <button class="tab-btn active">Tất cả</button>
+                <button class="tab-btn">Chó</button>
+                <button class="tab-btn">Mèo</button>
+                <button class="tab-btn">Khác</button>
+            </div>
+
+            <div class="search-row">
+                <div class="search-input-group">
+                    <input type="text" placeholder="Tìm kiếm theo tên">
+                    <i class="fas fa-search"></i>
+                </div>
+                <select>
+                    <option>Giới tính</option>
+                    <option>Đực</option>
+                    <option>Cái</option>
+                </select>
+                <select>
+                    <option>Tuổi</option>
+                    <option>Nhỏ (< 1 tuổi)</option>
+                    <option>Trưởng thành</option>
+                </select>
+                <select>
+                    <option>Tình trạng hiện tại</option>
+                    <option>Đang tìm chủ</option>
+                    <option>Đang điều trị</option>
+                </select>
+                <button class="btn-search">Tìm</button>
+            </div>
+        </section>
+
+        <div class="pet-grid">
+            <div class="pet-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Chó Corgi">
+                    <span class="status-badge">Tìm chủ</span>
+                </div>
+                <div class="card-details">
+                    <h4 class="pet-name">Mochi</h4>
+                    <div class="pet-meta">
+                        <span><i class="fas fa-venus" style="color: #FF6F61;"></i> Giống cái</span>
+                        <span><i class="fas fa-birthday-cake" style="color: #666;"></i> 2 Tuổi</span>
+                    </div>
+                    <button class="btn-detail">Xem hồ sơ chi tiết</button>
+                </div>
+            </div>
+
+            <div class="pet-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mèo">
+                    <span class="status-badge">Tìm chủ</span>
+                </div>
+                <div class="card-details">
+                    <h4 class="pet-name">Lạc Lạc</h4>
+                    <div class="pet-meta">
+                        <span><i class="fas fa-mars" style="color: #4ECDC4;"></i> Giống đực</span>
+                        <span><i class="fas fa-birthday-cake" style="color: #666;"></i> 1 Tuổi</span>
+                    </div>
+                    <button class="btn-detail">Xem hồ sơ chi tiết</button>
+                </div>
+            </div>
+
+            <div class="pet-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Golden">
+                    <span class="status-badge">Khẩn cấp</span>
+                </div>
+                <div class="card-details">
+                    <h4 class="pet-name">Ben</h4>
+                    <div class="pet-meta">
+                        <span><i class="fas fa-mars" style="color: #4ECDC4;"></i> Giống đực</span>
+                        <span><i class="fas fa-birthday-cake" style="color: #666;"></i> 5 Tháng</span>
+                    </div>
+                    <button class="btn-detail">Xem hồ sơ chi tiết</button>
+                </div>
+            </div>
+            
+            <div class="pet-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mèo Anh">
+                    <span class="status-badge">Đang trị liệu</span>
+                </div>
+                <div class="card-details">
+                    <h4 class="pet-name">Simba</h4>
+                    <div class="pet-meta">
+                        <span><i class="fas fa-mars" style="color: #4ECDC4;"></i> Giống đực</span>
+                        <span><i class="fas fa-birthday-cake" style="color: #666;"></i> 3 Tuổi</span>
+                    </div>
+                    <button class="btn-detail">Xem hồ sơ chi tiết</button>
+                </div>
+            </div>
+
+            <div class="pet-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Chó">
+                    <span class="status-badge">Tìm chủ</span>
+                </div>
+                <div class="card-details">
+                    <h4 class="pet-name">Xuka</h4>
+                    <div class="pet-meta">
+                        <span><i class="fas fa-venus" style="color: #FF6F61;"></i> Giống cái</span>
+                        <span><i class="fas fa-birthday-cake" style="color: #666;"></i> 1.5 Tuổi</span>
+                    </div>
+                    <button class="btn-detail">Xem hồ sơ chi tiết</button>
+                </div>
+            </div>
+
+            <div class="pet-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mèo tam thể">
+                    <span class="status-badge">Tìm chủ</span>
+                </div>
+                <div class="card-details">
+                    <h4 class="pet-name">Miu</h4>
+                    <div class="pet-meta">
+                        <span><i class="fas fa-venus" style="color: #FF6F61;"></i> Giống cái</span>
+                        <span><i class="fas fa-birthday-cake" style="color: #666;"></i> 8 Tháng</span>
+                    </div>
+                    <button class="btn-detail">Xem hồ sơ chi tiết</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

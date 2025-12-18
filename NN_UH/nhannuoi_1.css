@@ -1,0 +1,476 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: #fff;
+}
+.container {
+  max-width: 1200px; /* Hoặc kích thước bạn đang dùng cho phần nội dung */
+  margin: 0 auto;    /* Căn giữa khung này */
+  padding-left: 15px;
+  padding-right: 15px;
+  width: 100%;
+}
+.header-wrapper {
+    width: 100%;
+    height: 90px;
+    background-color: white;
+    /* Đổ bóng nhẹ dưới cùng giống ảnh */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    padding-bottom: 0px;
+    position: relative;
+    z-index: 100;
+}
+
+/* --- 1. NAVBAR --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px; /* Khoảng cách lề 2 bên */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* LOGO: Cố gắng mô phỏng màu tím đậm và icon */
+/* --- LOGO ẢNH --- */
+.logo-container {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    margin-right: 20px; /* Khoảng cách giữa logo và menu */
+}
+
+.logo-img {
+    height: 64px; /* Chiều cao logo, bạn chỉnh số này to/nhỏ tùy ý */
+    width: auto;  /* Giữ nguyên tỷ lệ ảnh không bị méo */
+    object-fit: contain;
+}
+/* MENU LINKS */
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 30px; /* Khoảng cách giữa các chữ */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    font-size: 16px; /* Chữ menu khá nhỏ gọn */
+    font-weight: 600; /* In đậm */
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+/* Style đặc biệt cho nút NHẬN NUÔI */
+.nav-links .nav-btn-highlight {
+    background-color: #dbeafe; /* Màu nền xanh pastel rất nhạt */
+    padding: 10px 22px;
+    border-radius: 50px; /* Bo tròn hình viên thuốc */
+    color: #000;
+    font-weight: 800; /* Đậm hơn các chữ khác một chút */
+}
+
+.nav-links a:hover:not(.nav-btn-highlight) {
+    color: #302f83;
+}
+
+/* ICONS (Kính lúp, Quả cầu) */
+.nav-actions {
+    display: flex;
+    gap: 20px;
+    font-size: 20px;
+    color: #111;
+    cursor: pointer;
+}
+
+/* --- 2. BREADCRUMB (Thanh điều hướng dưới) --- */
+.breadcrumb-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-left: 120px; /* Căn lề trái để thụt vào so với logo */
+    position: absolute; /* Thoát khỏi chiều cao cứng của cha */
+    top: 100%;          /* Đẩy nó xuống ngay mép dưới cùng (mốc 90px) của cha */
+    left: 0;
+    width: 100%;        /* Đảm bảo nó trải rộng đầy đủ */
+    z-index: 90;
+}
+
+.breadcrumb-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.crumb-item {
+    padding: 8px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    position: relative;
+    line-height: 1.5;
+}
+
+/* Phần 'Nhận nuôi' (Đang chọn) */
+.crumb-item.active {
+    background-color: #3b82f6; /* Xanh dương đậm rực rỡ */
+    color: white;
+    border-top-right-radius: 0px;
+    border-top-left-radius: 23px;
+    border-bottom-right-radius: 23px;
+    
+    /* Kỹ thuật overlap: Kéo phần này đè lên phần trước 1 chút để liền mạch */
+    margin-left: -20px; 
+    padding-left: 35px;
+    z-index: 2;
+}
+/* Phần 'Trang chủ' */
+.crumb-item.home {
+    background-color: #9ecbff; /* Xanh dương nhạt */
+    color: #000;
+    border-top-left-radius: px;
+    border-bottom-left-radius: 23px;
+    padding-right: 40px;
+    position: relative;
+    z-index: 1; /* Nằm đè lên lớp sau nếu cần */
+}
+/* --- FOOTER STYLE --- */
+
+.footer-section {
+    background-color: #dbeafe; /* Màu nền xanh nhạt giống ảnh */
+    padding: 60px 0 20px 0;
+    margin-top: 50px;
+    
+    /* TẠO GÓC BO TRÒN LỚN BÊN TRÁI */
+    border-top-left-radius: 80px; 
+    /* Các góc khác giữ vuông */
+    border-top-right-radius: 0;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0 40px;
+    gap: 40px;
+}
+
+/* CỘT 1: GIỚI THIỆU */
+.footer-col.about-col {
+    flex: 2; /* Cột này rộng gấp đôi 2 cột kia */
+    min-width: 300px;
+}
+
+.footer-logo {
+    display: flex;
+    flex-direction: column; /* Xếp logo và chữ dọc */
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.f-logo-img {
+    height: 60px; /* Chỉnh kích thước logo */
+    margin-bottom: 5px;
+}
+
+.f-logo-text {
+    font-size: 28px;
+    font-weight: 800;
+    color: #302f83; /* Màu tím đậm */
+}
+
+.footer-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 20px;
+    padding-right: 20px;
+}
+
+/* Box Giá trị cốt lõi */
+.core-value-box {
+    background-color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    /* Đường viền tím bên trái */
+    border-left: 6px solid #302f83; 
+    font-size: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.core-value-box strong {
+    display: block;
+    color: #000;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #000;
+    font-size: 20px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: #302f83;
+}
+
+/* CỘT 2 & 3: LINKS & CONTACT */
+.footer-col.links-col, 
+.footer-col.contact-col {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Tiêu đề cột (có gạch chân tím) */
+.footer-heading {
+    font-size: 18px;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+/* Tạo đường gạch chân ngắn màu tím */
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px; /* Độ dài gạch chân */
+    height: 3px;
+    background-color: #302f83;
+}
+
+/* Danh sách link */
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-links a i {
+    font-size: 12px; /* Icon mũi tên nhỏ hơn chữ */
+}
+
+.footer-links a:hover {
+    color: #302f83;
+    padding-left: 5px; /* Hiệu ứng trượt nhẹ khi hover */
+}
+
+/* Danh sách liên hệ */
+.contact-list {
+    list-style: none;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #333;
+}
+
+.contact-list li i {
+    font-size: 16px;
+    color: #111;
+    margin-top: 3px; /* Căn chỉnh icon khớp dòng đầu tiên của chữ */
+}
+
+/* --- FOOTER BOTTOM --- */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    text-align: center;
+    padding: 0 40px;
+}
+
+.divider {
+    height: 1px;
+    background-color: #bcccdc; /* Màu đường kẻ ngang mờ */
+    margin-bottom: 20px;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    color: #666;
+}
+/* --- PHẦN QUY TRÌNH & ĐIỀU KIỆN --- */
+.adoption-info-section {
+    padding: 60px 0;
+    padding-bottom: 50px;
+    background-color: #f9f9f9; /* Màu nền chung của web */
+}
+
+.info-container {
+    max-width: 1400px; /* Khớp với header */
+    margin: 0 auto;
+    /* padding-left: 120px; */
+    display: flex;
+    gap: 30px; /* Khoảng cách giữa 2 bảng */
+    align-items: flex-start; /* Căn các thẻ lên trên cùng */
+}
+
+/* Style chung cho Card */
+.info-card {
+    background-color: white;
+    border-radius: 20px; /* Bo góc tròn giống ảnh */
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Đổ bóng nhẹ */
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.title-divider {
+    height: 1px;
+    background-color: #eee;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+/* --- CỘT TRÁI: QUY TRÌNH (Rộng hơn) --- */
+.process-card {
+    flex: 1.6; /* Chiếm khoảng 60% chiều rộng */
+    height: 275px;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.process-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.process-steps {
+    display: flex;
+    align-items: flex-start; /* Căn hàng ngang */
+    justify-content: space-between;
+    margin-top: 5px;
+}
+
+/* Một bước (Step) */
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 150px; /* Giới hạn chiều rộng để chữ tự xuống dòng */
+}
+
+.step-icon-circle {
+    width: 70px;
+    height: 70px;
+    background-color: #e5e5e5; /* Màu xám của hình tròn */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    font-size: 28px;
+    color: #111; /* Màu icon */
+}
+
+.step-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.step-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Mũi tên giữa các bước */
+.step-arrow {
+    display: flex;
+    align-items: center;
+    height: 70px; /* Căn giữa theo chiều cao của hình tròn icon */
+    color: #333;
+    font-size: 16px;
+}
+
+/* --- CỘT PHẢI: ĐIỀU KIỆN (Nhỏ hơn) --- */
+.condition-card {
+    flex: 1; /* Chiếm khoảng 40% chiều rộng */
+}
+
+.condition-list {
+    list-style: none;
+}
+
+.condition-list li {
+    display: flex;
+    align-items: flex-start; /* Căn icon thẳng hàng với dòng đầu tiên */
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #444;
+}
+
+/* Icon dấu tích màu xanh ngọc */
+.condition-list li i {
+    color: #4fd1c5; /* Màu xanh teal giống ảnh */
+    font-size: 18px;
+    margin-top: 2px; /* Chỉnh nhẹ để icon cân đối với chữ */
+}
+
+/* Responsive cho Mobile: Khi màn hình nhỏ thì xếp dọc */
+@media (max-width: 992px) {
+    .info-container {
+        flex-direction: column;
+    }
+    
+    .process-steps {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .step-arrow {
+        transform: rotate(90deg); /* Xoay mũi tên xuống dưới */
+        height: auto;
+    }
+    
+    .step-item {
+        max-width: 100%;
+    }
+}

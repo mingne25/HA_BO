@@ -1,0 +1,174 @@
+/* ================= CÀI ĐẶT CƠ BẢN ================= */
+:root {
+    --primary-color: #302b70;
+    --active-bg: #dbeafe;
+    --tab-light-bg: #bfdbfe;
+    --tab-dark-bg: #3b82f6;
+    
+    --max-width: 1440px;         /* Khung màn hình tổng */
+    
+    /* ĐIỀU CHỈNH QUAN TRỌNG: Giảm xuống 1000px để lề trái ~220px giống Figma */
+    --max-width-content: 1000px; 
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #e5e5e5;
+    display: flex; justify-content: center;
+}
+
+.site-wrapper {
+    width: 100%;
+    max-width: var(--max-width);
+    background-color: #fff;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+}
+
+/* ================= HEADER ================= */
+.main-header {
+    background-color: #ffffff;
+    height: 90px; width: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    display: flex; justify-content: center;
+    position: relative; z-index: 100;
+}
+.header-container {
+    width: 100%; 
+    /* Header cũng phải theo chuẩn chiều rộng nội dung mới để thẳng hàng */
+    max-width: var(--max-width-content); 
+    height: 100%;
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 0; /* Bỏ padding 40px cũ vì đã có max-width căn giữa chuẩn */
+}
+.logo img { height: 55px; width: auto; display: block; }
+
+.nav-menu ul { display: flex; list-style: none; gap: 15px; align-items: center; }
+.nav-link {
+    text-decoration: none; color: #000;
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 500; font-size: 13px; /* Giảm size chữ chút cho gọn */ text-transform: uppercase;
+    padding: 8px 15px; border-radius: 50px; transition: all 0.3s ease; white-space: nowrap;
+}
+.nav-link:hover { color: var(--primary-color); }
+.nav-link.active { background-color: var(--active-bg); color: #000; font-weight: 800; }
+
+.header-actions { display: flex; gap: 15px; align-items: center; }
+.icon-btn { background: none; border: none; cursor: pointer; font-size: 20px; color: #000; display: flex; align-items: center; transition: 0.3s; }
+.icon-btn:hover { color: var(--primary-color); transform: scale(1.1); }
+
+/* ================= BREADCRUMB ================= */
+.breadcrumb-bar {
+    width: 100%; display: flex; justify-content: center;
+    position: relative; z-index: 90; margin-top: -5px;
+}
+.breadcrumb-container {
+    width: 100%; max-width: var(--max-width-content); 
+    padding: 0; /* Bỏ padding để thẳng tắp với logo trên Header */
+    display: flex;
+}
+.breadcrumb-tabs {
+    display: flex; align-items: flex-end; margin-left: 0;
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.05));
+}
+.tab-link.home {
+    text-decoration: none; display: block; padding: 12px 50px 12px 40px;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px;
+    background-color: var(--tab-light-bg); color: #000;
+    border-radius: 0 0 0 20px; position: relative; z-index: 1; transition: 0.3s;
+}
+.tab-link.adopt {
+    text-decoration: none; display: block; padding: 12px 50px;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px;
+    background-color: var(--tab-dark-bg); color: #fff;
+    border-radius: 25px 0 20px 0; position: relative; z-index: 2; margin-left: -30px; transition: 0.3s;
+}
+.tab-link.adopt::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 30px; height: 100%;
+    background-color: var(--tab-light-bg); z-index: -1; border-radius: 0;
+}
+
+/* ================= FOOTER CĂN CHỈNH ================= */
+footer { width: 100%; margin-top: auto; padding-top: 50px; }
+
+.footer-inner {
+    background-color: var(--active-bg);
+    width: 100%;
+    border-top-left-radius: 80px;
+    padding: 70px 0 20px 0;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: var(--max-width-content); /* 1000px */
+    margin: 0 auto;
+    padding: 0; /* Bỏ padding để thẳng hàng với Header */
+    
+    /* Layout 3 cột */
+    display: grid;
+    /* Điều chỉnh tỷ lệ cột cho phù hợp với chiều rộng 1000px */
+    grid-template-columns: 4fr 2fr 3fr; 
+    gap: 40px; 
+    margin-bottom: 40px;
+}
+
+/* --- Cột 1: Thông tin --- */
+.footer-logo img { height: 50px; margin-bottom: 25px; display: block; }
+.footer-desc {
+    font-size: 14px; line-height: 1.6; color: #333; margin-bottom: 30px;
+    padding-right: 10px; 
+}
+.core-value-box {
+    background-color: #fff; padding: 15px 25px; border-radius: 12px;
+    border-left: 5px solid var(--primary-color); margin-bottom: 30px;
+    width: 100%; /* Để box dài ra cho đẹp */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+.core-value-box strong { display: block; font-size: 14px; margin-bottom: 5px; color: #000; font-weight: 800; }
+.core-value-box p { font-size: 13px; color: #555; margin: 0; }
+.social-icons { display: flex; gap: 15px; }
+.social-icons a { color: #000; font-size: 20px; transition: 0.3s; }
+.social-icons a:hover { color: var(--primary-color); transform: translateY(-3px); }
+
+/* --- Cột 2 & 3 Tiêu đề --- */
+.footer-heading {
+    font-family: 'Montserrat Alternates', sans-serif; font-size: 18px; font-weight: 800; color: #000;
+    margin-bottom: 25px; padding-bottom: 8px; display: inline-block;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+/* --- Cột 2: Danh sách --- */
+.footer-list { list-style: none; }
+.footer-list li { margin-bottom: 15px; }
+.footer-list a {
+    text-decoration: none; color: #333; font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; transition: 0.3s;
+}
+.footer-list a i { font-size: 10px; margin-right: 12px; color: #333; width: 10px; }
+.footer-list a:hover { color: var(--primary-color); transform: translateX(5px); }
+
+/* --- Cột 3: Liên hệ --- */
+.contact-list { list-style: none; }
+.contact-list li {
+    display: flex; align-items: flex-start; margin-bottom: 18px;
+    font-size: 14px; color: #333; font-weight: 500; line-height: 1.5;
+}
+.contact-list i {
+    width: 25px; min-width: 25px; margin-top: 3px; font-size: 16px; color: #000;
+}
+
+/* --- Footer Bottom --- */
+.footer-bottom {
+    border-top: 1px solid #cbd5e1; padding-top: 25px; text-align: center;
+    font-size: 13px; color: #64748b; width: 100%;
+    max-width: var(--max-width-content); margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .footer-container { grid-template-columns: 1fr; gap: 40px; padding: 0 20px; }
+    .header-container { padding: 0 20px; }
+    .breadcrumb-container { padding: 0 20px; }
+    .nav-menu { display: none; }
+}

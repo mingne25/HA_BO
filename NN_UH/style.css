@@ -1,0 +1,344 @@
+/* --- 1. RESET CƠ BẢN --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* --- 2. HỆ THỐNG KHUNG CHUẨN (Quan trọng nhất) --- */
+/* Class này giữ cho mọi thứ thẳng hàng tăm tắp */
+.container {
+    max-width: 1200px;
+    margin: 0 auto; /* Căn giữa màn hình */
+    padding-left: 15px;
+    padding-right: 15px;
+    width: 100%;
+}
+
+/* --- 3. HEADER & MENU --- */
+.header-wrapper {
+    background-color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 100; /* Luôn nằm trên cùng */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px; /* Chiều cao cố định của header */
+}
+
+/* Logo */
+.logo-container img {
+    height: 60px;
+    width: auto;
+}
+
+/* Menu Links */
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #000;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #302f83;
+}
+
+/* Nút Nhận Nuôi trên Menu */
+.nav-btn-highlight {
+    background-color: #dbeafe;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 800 !important;
+}
+
+/* Icons */
+.nav-actions {
+    display: flex;
+    gap: 20px;
+    font-size: 18px;
+    color: #333;
+    cursor: pointer;
+}
+
+/* --- 4. BREADCRUMB (THANH ĐIỀU HƯỚNG) --- */
+.breadcrumb-section {
+    position: relative;
+    z-index: 90; /* Nằm dưới header một chút */
+    margin-top: -24px; /* Kéo lên để dính vào header */
+    padding-bottom: 20px;
+}
+
+.breadcrumb-box {
+    display: flex;
+}
+
+.crumb-item {
+    padding: 10px 40px;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tab Trang chủ (Màu nhạt) */
+.crumb-item.home {
+    background-color: #e0f2fe; /* Xanh rất nhạt */
+    color: #333;
+    border-radius: 0 0 0 20px; /* Bo góc dưới trái */
+    padding-right: 50px; /* Chừa chỗ cho tab kia đè lên */
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%); /* Cắt vát chéo nhẹ nếu muốn đẹp */
+    /* Nếu không thích vát chéo thì xóa dòng clip-path đi */
+}
+
+/* Tab Nhận nuôi (Màu đậm - Active) */
+.crumb-item.active {
+    background-color: #3b82f6; /* Xanh dương đậm */
+    color: white;
+    border-radius: 0 0 20px 20px;
+    margin-left: -35px; /* Kéo sang trái để đè lên tab Home */
+    padding-left: 50px; /* Bù lại khoảng cách bị kéo */
+    position: relative;
+    z-index: 2;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- 5. NỘI DUNG CHÍNH (GRID) --- */
+.adoption-section {
+    padding: 40px 0 80px 0;
+}
+
+.content-grid {
+    display: flex;
+    gap: 30px; /* Khoảng cách giữa 2 bảng */
+}
+
+/* Card trắng chung */
+.white-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+
+.card-head h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.divider {
+    height: 1px;
+    background: #eee;
+    margin-bottom: 20px;
+}
+
+/* Cột Trái: Quy trình (Rộng 65%) */
+.process-col {
+    flex: 6.5; 
+}
+
+.sub-text {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.steps-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.step {
+    text-align: center;
+    width: 22%;
+}
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    background: #f3f4f6;
+    border-radius: 50%;
+    margin: 0 auto 15px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #333;
+}
+
+.step h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.step p {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.arrow-next {
+    margin-top: 25px;
+    color: #ccc;
+    font-size: 18px;
+}
+
+/* Cột Phải: Điều kiện (Rộng 35%) */
+.condition-col {
+    flex: 3.5;
+}
+
+.condition-list li {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #444;
+}
+
+.condition-list i {
+    color: #4fd1c5; /* Màu xanh ngọc */
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+/* --- 6. FOOTER --- */
+.main-footer {
+    background-color: #dbeafe;
+    padding-top: 60px;
+    border-top-left-radius: 80px;
+    margin-top: 50px;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+/* Cột Giới thiệu */
+.f-col-about {
+    flex: 2; /* Rộng gấp đôi các cột khác */
+}
+
+.f-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.f-logo span {
+    font-size: 24px;
+    font-weight: 800;
+    color: #302f83;
+}
+
+.f-desc {
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.core-value {
+    background: white;
+    padding: 15px;
+    border-left: 5px solid #302f83;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.socials a {
+    margin-right: 15px;
+    font-size: 20px;
+    color: #333;
+}
+
+/* Các cột Links */
+.f-col-links {
+    flex: 1;
+}
+
+.f-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #302f83;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.f-links li {
+    margin-bottom: 10px;
+}
+
+.f-links a {
+    color: #444;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.f-links a:hover {
+    color: #302f83;
+    padding-left: 5px;
+}
+
+/* Liên hệ */
+.contact-list li {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #444;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #bcccdc;
+    padding: 20px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* RESPONSIVE (Mobile) */
+@media (max-width: 992px) {
+    .nav-links { display: none; } /* Tạm ẩn menu PC */
+    .content-grid { flex-direction: column; }
+    .steps-wrapper { flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .step { width: 45%; }
+    .arrow-next { display: none; }
+    .footer-grid { flex-direction: column; }
+}
